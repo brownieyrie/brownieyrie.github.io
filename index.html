@@ -1,28 +1,46 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="brownieyrie — projects, tools, and things being made.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5f6f1">
+<meta name="description" content="brownieyrie — projects, practical tools, and experiments.">
 <title>brownieyrie — Projects & experiments</title>
 <style>
 :root{color-scheme:light;--ink:#202c27;--muted:#69756e;--green:#315f4c;--paper:#f5f6f1;--line:#dfe6df}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
 a{color:inherit;text-decoration:none}.wrap{width:min(1080px,calc(100% - 44px));margin:auto}
 header{height:86px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:850;letter-spacing:-.05em}.mark{display:inline-grid;place-items:center;width:35px;height:35px;margin-right:10px;border-radius:12px;background:var(--green);color:white}
-nav a{color:var(--muted);font-size:14px;margin-left:22px}
+nav{display:flex;align-items:center;gap:20px}nav a{color:var(--muted);font-size:14px}
 .hero{min-height:490px;display:flex;align-items:center;position:relative;overflow:hidden;margin:20px 0 72px;padding:clamp(34px,7vw,82px);border-radius:32px;background:radial-gradient(circle at 82% 24%,#d4e5d5 0,transparent 27%),linear-gradient(125deg,#e9f0e9,#f1eee4)}
 .eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--green)}
 h1{font-size:clamp(48px,8vw,88px);line-height:.98;letter-spacing:-.075em;margin:18px 0;max-width:700px}
 .hero p{max-width:530px;color:#59675f;font-size:18px}.orb{position:absolute;width:240px;height:240px;right:8%;bottom:8%;border:1px solid #315f4c55;border-radius:50%;box-shadow:0 0 0 28px #315f4c0b,0 0 0 58px #315f4c08}.orb:after{content:"";position:absolute;inset:48px;border-radius:50%;background:linear-gradient(145deg,#a9c9ae,#6d9879)}
 section{margin-bottom:70px}.section-title{font-size:30px;letter-spacing:-.05em;margin:8px 0 20px}.project{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center;background:white;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,42px);box-shadow:0 14px 38px #20312b08}.project h3{font-size:25px;letter-spacing:-.04em;margin:0 0 8px}.project p{color:var(--muted);margin:0 0 20px}.project-art{min-height:220px;border-radius:18px;background:linear-gradient(145deg,#e5f0e8,#d5e4d7);display:grid;place-items:center}.project-art span{font-size:70px;color:var(--green)}.button{display:inline-flex;padding:11px 19px;border-radius:999px;background:var(--green);color:white;font-weight:700}.note{max-width:650px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:26px 0 42px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:15px}
-@media(max-width:700px){nav a{margin-left:12px}.hero{min-height:410px}.orb{right:-90px;opacity:.45}.project{grid-template-columns:1fr}.project-art{min-height:150px}footer{display:block}}
+@media(max-width:700px){nav{gap:12px}nav a{font-size:12px}.hero{min-height:410px}.orb{right:-90px;opacity:.45}.project{grid-template-columns:1fr}.project-art{min-height:150px}footer{display:block}}
 </style>
 </head>
 <body><div class="wrap">
-<header><a class="brand" href="./"><span class="mark">b</span>brownieyrie</a><nav><a href="#projects">Projects</a><a href="https://github.com/brownieyrie">GitHub</a></nav></header>
+<header><a class="brand" href="./"><span class="mark">b</span>brownieyrie</a><nav><a href="#projects" id="navProjects">Projects</a><a href="https://github.com/brownieyrie" id="navGithub">GitHub</a></nav></header>
 <main>
-<section class="hero"><div><div class="eyebrow">A personal project space</div><h1>Ideas into<br>useful things.</h1><p>Welcome to brownieyrie. A home for small projects, practical tools, and experiments made to be useful.</p></div><div class="orb" aria-hidden="true"></div></section>
-<section id="projects"><div class="eyebrow">Selected project</div><h2 class="section-title">Things in progress</h2><article class="project"><div><div class="eyebrow">Web app · Wellness</div><h3>Stretch Guide</h3><p>A voice-guided stretching and exercise timer. Build your own routines, arrange them into sessions, and follow along with spoken cues and timing sounds.</p><a class="button" href="https://brownieyrie.github.io/stretch-guide/">Explore Stretch Guide ↗</a></div><div class="project-art" aria-hidden="true"><span>✳</span></div></article></section>
-<section><div class="eyebrow">About this space</div><h2 class="section-title">Simple, thoughtful, useful.</h2><p class="note">This site collects projects and tools published under the name brownieyrie. More details will be added as new work is shared.</p></section>
-</main><footer><span>© <span id="year"></span> brownieyrie</span><a href="https://github.com/brownieyrie">GitHub ↗</a></footer></div><script>document.getElementById("year").textContent=new Date().getFullYear();</script></body></html>
+<section class="hero"><div><div class="eyebrow" id="eyebrow">A personal project space</div><h1 id="heroTitle">Ideas into<br>useful things.</h1><p id="heroText">A home for small projects, practical tools, and experiments made to be useful.</p></div><div class="orb" aria-hidden="true"></div></section>
+<section id="projects"><div class="eyebrow" id="selected">Selected project</div><h2 class="section-title" id="projectHeading">Things in progress</h2><article class="project"><div><div class="eyebrow" id="projectType">Web app · Wellness</div><h3>Stretch Guide</h3><p id="projectText">A voice-guided stretching and exercise timer. Build your own routines, arrange them into sessions, and follow along with spoken cues and timing sounds.</p><a class="button" id="projectLink" href="https://brownieyrie.github.io/stretch-guide/">Explore Stretch Guide ↗</a></div><div class="project-art" aria-hidden="true"><span>✳</span></div></article></section>
+<section><div class="eyebrow" id="aboutLabel">About this space</div><h2 class="section-title" id="aboutHeading">Simple, thoughtful, useful.</h2><p class="note" id="aboutText">This site collects projects and tools published under the name brownieyrie. More details will be added as new work is shared.</p></section>
+</main><footer><span>© <span id="year"></span> brownieyrie</span><a href="https://github.com/brownieyrie">GitHub ↗</a></footer></div>
+<script>
+const copy={
+en:{navProjects:"Projects",navGithub:"GitHub",eyebrow:"A personal project space",heroTitle:"Ideas into<br>useful things.",heroText:"A home for small projects, practical tools, and experiments made to be useful.",selected:"Selected project",projectHeading:"Things in progress",projectType:"Web app · Wellness",projectText:"A voice-guided stretching and exercise timer. Build your own routines, arrange them into sessions, and follow along with spoken cues and timing sounds.",projectLink:"Explore Stretch Guide ↗",aboutLabel:"About this space",aboutHeading:"Simple, thoughtful, useful.",aboutText:"This site collects projects and tools published under the name brownieyrie. More details will be added as new work is shared."},
+ja:{navProjects:"プロジェクト",navGithub:"GitHub",eyebrow:"個人プロジェクト",heroTitle:"アイデアを、<br>役立つかたちに。",heroText:"日々の暮らしに役立つツールや、小さなプロジェクト、試作を紹介する場所です。",selected:"制作したもの",projectHeading:"プロジェクト",projectType:"ウェブアプリ · ウェルネス",projectText:"音声ガイド付きのストレッチ・運動タイマーです。自分のメニューを作り、順番を組み合わせ、音声とカウント音に合わせて取り組めます。",projectLink:"Stretch Guideを見る ↗",aboutLabel:"このサイトについて",aboutHeading:"シンプルに、丁寧に、役立つものを。",aboutText:"brownieyrie名義で公開しているプロジェクトやツールをまとめています。新しい制作物に合わせて内容を更新します。"},
+ko:{navProjects:"프로젝트",navGithub:"GitHub",eyebrow:"개인 프로젝트 공간",heroTitle:"아이디어를<br>유용한 결과로.",heroText:"일상에 도움이 되는 도구와 작은 프로젝트, 실험적인 작업을 소개합니다.",selected:"주요 프로젝트",projectHeading:"진행 중인 작업",projectType:"웹 앱 · 웰니스",projectText:"음성 안내 스트레칭 및 운동 타이머입니다. 나만의 루틴을 만들고 순서를 구성한 뒤 음성 안내와 알림음에 맞춰 운동할 수 있습니다.",projectLink:"Stretch Guide 보기 ↗",aboutLabel:"소개",aboutHeading:"단순하고 세심하며 유용하게.",aboutText:"brownieyrie 이름으로 공개한 프로젝트와 도구를 모아 둔 공간입니다. 새로운 작업이 추가되면 내용을 업데이트합니다."},
+"zh-CN":{navProjects:"项目",navGithub:"GitHub",eyebrow:"个人项目空间",heroTitle:"让想法变成<br>实用的作品。",heroText:"这里展示一些实用工具、小型项目和探索性实验。",selected:"精选项目",projectHeading:"正在制作的项目",projectType:"网页应用 · 健康生活",projectText:"一款带语音指导的拉伸与运动计时器。创建自己的动作，安排训练顺序，并跟随语音提示和计时音效完成训练。",projectLink:"体验 Stretch Guide ↗",aboutLabel:"关于本站",aboutHeading:"简单、用心、实用。",aboutText:"这里汇集以 brownieyrie 名义发布的项目和工具。随着新作品发布，本站内容也会持续更新。"},
+es:{navProjects:"Proyectos",navGithub:"GitHub",eyebrow:"Espacio de proyectos personales",heroTitle:"Ideas que se<br>vuelven útiles.",heroText:"Un espacio para pequeñas herramientas, proyectos prácticos y experimentos útiles.",selected:"Proyecto destacado",projectHeading:"Proyectos en marcha",projectType:"Aplicación web · Bienestar",projectText:"Un temporizador de estiramientos y ejercicio con guía por voz. Crea tus rutinas, ordénalas en sesiones y síguelas con indicaciones habladas y señales sonoras.",projectLink:"Ver Stretch Guide ↗",aboutLabel:"Acerca de este espacio",aboutHeading:"Sencillo, cuidado y útil.",aboutText:"Este sitio reúne proyectos y herramientas publicados bajo el nombre brownieyrie. Se actualizará a medida que se compartan nuevos trabajos."},
+fr:{navProjects:"Projets",navGithub:"GitHub",eyebrow:"Espace de projets personnels",heroTitle:"Des idées qui<br>deviennent utiles.",heroText:"Un espace consacré à de petits projets, des outils pratiques et des expérimentations utiles.",selected:"Projet à découvrir",projectHeading:"Projets en cours",projectType:"Application web · Bien-être",projectText:"Un minuteur d’étirements et d’exercices avec guidage vocal. Créez vos routines, organisez vos séances et suivez les consignes vocales et les signaux sonores.",projectLink:"Découvrir Stretch Guide ↗",aboutLabel:"À propos",aboutHeading:"Simple, réfléchi et utile.",aboutText:"Ce site rassemble les projets et outils publiés sous le nom brownieyrie. Il sera enrichi au fil des nouvelles réalisations."}
+};
+const supported=Object.keys(copy);
+const locale=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]).map(x=>x.toLowerCase());
+let language="en";
+for(const l of locale){if(l.startsWith("ja")){language="ja";break}if(l.startsWith("ko")){language="ko";break}if(l.startsWith("zh")){language="zh-CN";break}if(l.startsWith("es")){language="es";break}if(l.startsWith("fr")){language="fr";break}if(l.startsWith("en")){language="en";break}}
+document.documentElement.lang=language;
+for(const [id,value] of Object.entries(copy[language])){const el=document.getElementById(id);if(el)el.innerHTML=value}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script></body></html>
