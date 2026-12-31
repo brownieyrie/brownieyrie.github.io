@@ -24,7 +24,7 @@
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const DB='wadaiko-rhythm-db',STORE='songs';let db,customSongs=[],activeSong=null,playState=null,recordState=null,audioCtx,taikoBuffer=null,taikoLoadPromise=null,sampleSources=[];
+const DB='wadaiko-rhythm-db',STORE='songs';let db,customSongs=[],activeSong=null,playState=null,recordState=null,audioCtx,taikoBuffer=null,taikoLoadPromise=null,sampleSources=[],audioPlayToken=0;
 const sampleMelody=[0,2,4,5,4,2,0,4,5,7,9,7,5,4,0,0,0,0,0,0,2,4,4,5,9,2,0];
 const SAMPLE_BPM=100, SAMPLE_BEAT=60000/SAMPLE_BPM, SAMPLE_INTRO=8*SAMPLE_BEAT;
 const sampleChart=(()=>{
@@ -79,9 +79,10 @@ async function loadTaikoSample(){
   return taikoLoadPromise;
 }
 async function drum(lane){
+  const token=audioPlayToken;
   try{
     const c=await unlockAudio(),buffer=await loadTaikoSample();
-    if(!buffer)return;
+    if(!buffer||token!==audioPlayToken)return;
     const level=Math.max(0,Math.min(1,(+$('#volume').value||0)/100));
     if(level<=0)return;
     const src=c.createBufferSource(),gain=c.createGain(),pan=c.createStereoPanner?c.createStereoPanner():null;
@@ -93,8 +94,8 @@ async function drum(lane){
     src.start();sampleSources.push(src);src.onended=()=>{sampleSources=sampleSources.filter(x=>x!==src)};
   }catch(e){console.error('和太鼓音の再生に失敗:',e);showToast('和太鼓音源を読み込めませんでした。通信環境をご確認ください。')}
 }
-function stopSampleSources(){sampleSources.forEach(src=>{try{src.stop()}catch(e){}});sampleSources=[]}
-async function startPlay(song){navigate('play');activeSong=song;$('#playTitle').textContent=song.name;$('#pauseBtn').textContent='一時停止';$('#feedback').textContent='';$('#gradeStats').textContent='PERFECT 0 ・ GREAT 0 ・ GOOD 0';let audio=null,audioUrl=null;playState={song,audio:null,audioUrl:null,start:0,paused:false,elapsed:0,hit:new Set(),judged:{PERFECT:0,GREAT:0,GOOD:0},raf:0,ready:false};const p=playState;try{if(song.audio){audioUrl=URL.createObjectURL(song.audio);audio=new Audio(audioUrl);audio.volume=+$('#musicVolume').value/100;p.audio=audio;p.audioUrl=audioUrl;await audio.play();if(playState!==p)return;p.start=performance.now()-audio.currentTime*1000}else if(song.sample){await unlockAudio();await loadTaikoSample();if(playState!==p)return;p.start=playSampleTune()}else{p.start=performance.now()}p.ready=true;p.raf=requestAnimationFrame(gameFrame)}catch(e){stopPlayback();showToast('音声を再生できませんでした。もう一度お試しください。')}}
+function stopSampleSources(){audioPlayToken++;sampleSources.forEach(src=>{try{src.stop()}catch(e){}});sampleSources=[]}
+async function startPlay(song){navigate('play');activeSong=song;$('#playTitle').textContent=song.name;$('#pauseBtn').textContent='一時停止';$('#feedback').textContent='';$('#gradeStats').textContent='PERFECT 0 ・ GREAT 0 ・ GOOD 0';let audio=null,audioUrl=null;playState={song,audio:null,audioUrl:null,start:0,paused:false,elapsed:0,hit:new Set(),judged:{PERFECT:0,GREAT:0,GOOD:0},raf:0,ready:false};const p=playState;try{if(song.audio){audioUrl=URL.createObjectURL(song.audio);audio=new Audio(audioUrl);audio.volume=+$('#musicVolume').value/100;p.audio=audio;p.audioUrl=audioUrl;await audio.play();if(playState!==p)return;p.start=performance.now()-audio.currentTime*1000}else if(song.sample){await unlockAudio();await loadTaikoSample();if(playState!==p)return;p.start=playSampleTune()}else{p.start=performance.now()}p.ready=true;p.raf=requestAnimationFrame(gameFrame)}catch(e){stopPlayback();showToast(song.sample?'和太鼓音源を読み込めませんでした。通信環境をご確認ください。':'音声を再生できませんでした。もう一度お試しください。')}}
 function playSampleTune(){
   const c=ensureAudio(),introSeconds=SAMPLE_INTRO/1000,base=c.currentTime+introSeconds,now=performance.now();
   const schedule=(frequency,time,duration,volume,type='triangle')=>{
