@@ -69,7 +69,7 @@ async function loadTaikoSample(){
       let sum=0;for(let j=0;j<win;j+=4)sum+=channel[i+j]*channel[i+j];
       if(sum>peak){peak=sum;peakAt=i}
     }
-    let start=peakAt;const threshold=peak*.018;
+    let start=peakAt;const threshold=(peak/Math.max(1,win/4))*.018;
     while(start>0&&channel[start]*channel[start]>threshold)start--;
     const length=Math.min(Math.floor(rate*.9),channel.length-start);
     const b=c.createBuffer(decoded.numberOfChannels,length,rate);
@@ -107,7 +107,12 @@ function playSampleTune(){
     o.onended=()=>{sampleSources=sampleSources.filter(x=>x!==o)};
   };
   // 2小節のゆったりした導入。主旋律へ自然につなぐ。
-  [0,2,4,6].forEach((beat,i)=>schedule(130.81, c.currentTime+beat*SAMPLE_BEAT/1000,.42,.045,'sine'));
+  [0,2,4,6].forEach((beat,i)=>{
+    const t=c.currentTime+beat*SAMPLE_BEAT/1000,src=c.createBufferSource(),g=c.createGain();
+    src.buffer=taikoBuffer;src.playbackRate.value=.92;g.gain.setValueAtTime(.34,t);
+    g.gain.exponentialRampToValueAtTime(.0001,t+.85);src.connect(g).connect(c.destination);
+    src.start(t);sampleSources.push(src);src.onended=()=>{sampleSources=sampleSources.filter(x=>x!==src)};
+  });
   sampleMelody.forEach((n,i)=>{
     const t=base+i*.6,f=261.63*Math.pow(2,n/12);
     schedule(f,t,.48,.09,'triangle');
