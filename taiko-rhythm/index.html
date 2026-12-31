@@ -58,7 +58,7 @@ async function loadTaikoSample(){
   if(taikoBuffer)return taikoBuffer;
   if(taikoLoadPromise)return taikoLoadPromise;
   taikoLoadPromise=(async()=>{
-    const url='https://upload.wikimedia.org/wikipedia/commons/9/97/02_Taiko2_%28short%29.oga';
+    const url='https://upload.wikimedia.org/wikipedia/commons/a/a8/%E5%92%8C%E5%A4%AA%E9%BC%93%E3%81%AE%E9%9F%B3%E3%82%AA%E3%83%BC%E3%83%87%E3%82%A3%E3%82%AA.ogg';
     const response=await fetch(url,{mode:'cors',cache:'force-cache'});
     if(!response.ok)throw new Error('和太鼓音源を取得できません');
     const data=await response.arrayBuffer(),c=ensureAudio();
